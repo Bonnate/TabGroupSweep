@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Group Sweep · 탭 그룹 정리",
+  "version": "1.0.0",
+  "minimum_chrome_version": "137",
+  "description": "열린 탭 그룹을 이름으로 찾아 한 번에 해제합니다. 탭은 그대로 유지합니다.",
+  "permissions": ["tabGroups"],
+  "icons": {"16":"16.png","48":"48.png","128":"128.png"},
+  "action": {"default_popup":"popup.html"}
+}

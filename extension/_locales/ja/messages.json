@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Tab Group Sweep · タブグループ整理"
+  },
+  "description": {
+    "message": "開いているタブグループを絞り込み、タブを閉じずにまとめて解除できます。"
+  }
+}

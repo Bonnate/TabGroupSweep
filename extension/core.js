@@ -1,4 +1,4 @@
-export const suggested = title => /^(?:AI$|✅|⏳|⌛)/iu.test(title?.trim() ?? "");
+export const suggested = title => /^(?:AI)$|[✅☑✔✓⏳⌛]/iu.test(title?.trim() ?? "");
 
 export async function readGroups(api) {
   const [groups, tabs] = await Promise.all([api.tabGroups.query({}), api.tabs.query({})]);
@@ -23,7 +23,7 @@ export async function sweep(api, selected) {
   return done;
 }
 const normalize = s => s.trim().normalize("NFC").toLowerCase();
-const words = s => s.split(",").map(normalize).filter(Boolean);
+const words = s => s.split(/[,，、]/).map(normalize).filter(Boolean);
 export function filterGroups(groups, {preset="", include="", exclude="", color="", windowId=null}={}) {
   const yes = words(include), no = words(exclude);
   const counts = new Map();
@@ -38,8 +38,8 @@ export function filterGroups(groups, {preset="", include="", exclude="", color="
     if(no.some(k=>name.includes(k)) || (yes.length && !yes.some(k=>name.includes(k)))) return false;
     switch(preset) {
       case "ai": return suggested(name);
-      case "done": return name.startsWith("✅");
-      case "waiting": return /^[⏳⌛]/u.test(name);
+      case "done": return /[✅☑✔✓]/u.test(name);
+      case "waiting": return /[⏳⌛]/u.test(name);
       case "empty": return !name;
       case "single": return g.ids.length===1;
       case "duplicates": return !!name && counts.get(name)>1;

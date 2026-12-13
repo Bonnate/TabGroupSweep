@@ -38,3 +38,30 @@ test("Chrome hourglass variants",()=>{
     assert.equal(filterGroups([{title}],{preset:"waiting"}).length,1);
   }
 });
+
+import {locale,messages} from "./extension/strings.js";
+import {readFileSync} from "node:fs";
+test("checkmarks anywhere, independent of group color",()=>{
+  const names=["✅관리자","검토 ✅ 완료","초안☑️","✔작업","✓","초록","🔲"];
+  const rows=names.map((title,id)=>({title,color:id===5?"green":"purple"}));
+  assert.deepEqual(filterGroups(rows,{preset:"done"}),rows.slice(0,5));
+  assert.deepEqual(filterGroups(rows,{preset:"done",color:"green"}),[]);
+  assert.equal(filterGroups(rows,{preset:"done",exclude:"관리자，초안、검토"}).length,2);
+});
+test("auto language selection",()=>{
+  assert.deepEqual(["ko-KR","ja","zh-Hant","zh_HK","zh_CN","fr"].map(locale),["ko","ja","zh_TW","zh_TW","zh_CN","en"]);
+});
+test("popup translations and localized manifest",()=>{
+  const html=readFileSync("extension/popup.html","utf8");
+  for(const [id,t] of Object.entries(messages)){
+    const catalog=JSON.parse(readFileSync("extension/_locales/"+id+"/messages.json"));
+    assert.ok(catalog.appName.message.includes(t.title));
+    assert.ok(catalog.description.message.length<=132);
+    assert.equal(t.palette.length,9);
+    for(const [,key] of html.matchAll(/data-(?:t|label)="(\w+)"/g))assert.ok(t[key]);
+    for(const [key,value] of Object.entries(messages.en)){
+      if(key==="palette") continue;
+      assert.deepEqual(t[key].match(/\{.\}/g),value.match(/\{.\}/g));
+    }
+  }
+});

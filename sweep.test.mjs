@@ -20,3 +20,21 @@ test("skip shared, closed, changed and failed groups, preserve unrelated tabs",a
   assert.equal(await sweep(api,selected),1);
   assert.deepEqual(calls,[[4,5]]);
 });
+
+import {filterGroups} from "./extension/core.js";
+const fixture=["AI","ai","✅ 문서","⏳ 문서"," ","개인","✅ 개인"].map((title,id)=>({
+  id,title,windowId:id===1?2:1,ids:id?[id]:[7,8],color:id===3?"red":"blue"
+}));
+for(const [preset, expected] of Object.entries({
+  ai:[0,1,2,3,6], done:[2,6],waiting:[3],duplicates:[0,1],single:[1,2,3,4,5,6],empty:[4]
+})) test(preset,()=>assert.deepEqual(filterGroups(fixture,{preset}).map(g=>g.id),expected));
+test("combined filters prioritize exclusions",()=>{
+  assert.deepEqual(filterGroups(fixture,{include:"문서, AI",exclude:"ai, 개인",color:"blue",windowId:1}).map(g=>g.id),[2]);
+  assert.deepEqual(filterGroups(fixture,{preset:"duplicates",windowId:1}),[]);
+});
+test("Chrome hourglass variants",()=>{
+  for(const title of ["⌛관리자","⏳ 작업","⌛️ 대기"]){
+    assert.ok(suggested(title));
+    assert.equal(filterGroups([{title}],{preset:"waiting"}).length,1);
+  }
+});

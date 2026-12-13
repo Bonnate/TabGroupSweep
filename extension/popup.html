@@ -3,14 +3,25 @@
 <meta charset="utf-8">
 <title>탭 그룹 정리</title>
 <link rel="stylesheet" href="style.css">
-<header>Tab Group Sweep <button id="refresh">새로고침</button></header>
+<header><img src="48.png" width="26" height="26" alt="">Tab Group Sweep<button id="refresh">새로고침</button></header>
 <h1>탭 그룹 정리</h1>
-<input type="search" placeholder="그룹 이름 검색" aria-label="그룹 이름 검색">
-<nav><button id="all">검색 결과 선택</button><button id="ai">AI · ✅ · ⏳ 선택</button><button id="clear">선택 해제</button></nav>
+<section aria-label="빠른 필터">
+<button data-id="" aria-pressed="true">전체</button>
+<button data-id="ai">AI · ✅ · ⏳</button>
+<button data-id="done">✅ 완료</button>
+<button data-id="waiting">⏳ 대기</button>
+<button data-id="duplicates">같은 이름</button>
+<button data-id="single">탭 1개</button>
+<button data-id="empty">이름 없음</button>
+</section>
+<div><input id="include" type="search" placeholder="포함할 이름" aria-label="포함할 이름"><input id="exclude" type="search" placeholder="제외할 이름" aria-label="제외할 이름"></div>
+<div><select id="scope" aria-label="창 범위"><option value="">모든 창</option><option value="here">현재 창</option></select>
+<select id="color" aria-label="그룹 색상"><option value="">모든 색상</option></select><button id="reset">초기화</button></div>
+<small id="hint">여러 이름은 쉼표로 구분하세요. 제외 조건이 우선합니다.</small>
+<nav><b></b><button id="all">결과 전체 선택</button><button id="clear">선택 해제</button></nav>
 <main></main>
-<p>모든 창의 열린 그룹이 표시됩니다. 닫힌 저장 그룹은 Chrome에서 먼저 열고 새로고침하세요. 공유 그룹은 제외됩니다.</p>
 <strong role="status"></strong>
-<footer>탭은 열린 채로 유지됩니다. 저장된 그룹은 동기화된 다른 기기에서도 사라질 수 있습니다.</footer>
+<footer>닫힌 저장 그룹은 먼저 열어 주세요. 공유 그룹은 제외됩니다.<br>해제하면 동기화된 다른 기기에서도 그룹이 사라질 수 있습니다.</footer>
 <button id="apply" disabled>그룹 해제</button>
 <script type="module" src="popup.js"></script>
 </html>

@@ -1,16 +1,27 @@
-name: Tests
+name: Native apps
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          node-version: 24
-      - run: node --check extension/popup.js
-      - run: node --test
+          dotnet-version: 8.0.x
+      - run: dotnet build desktop/windows -c Release --nologo
+      - shell: pwsh
+        run: |
+          $process = Start-Process desktop/windows/bin/Release/net48/TabGroupSweep.exe -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) { throw 'Native checks failed' }
+      - run: node --check desktop/shared/ui/app.js
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash desktop/macos/build.sh

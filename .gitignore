@@ -1,1 +1,7 @@
 *.zip
+
+desktop/**/bin/
+desktop/**/obj/
+desktop/macos/build/
+desktop/shared/*.iconset/
+dist/

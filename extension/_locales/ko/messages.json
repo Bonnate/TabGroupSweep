@@ -1,8 +1,0 @@
-{
-  "appName": {
-    "message": "Tab Group Sweep · 탭 그룹 정리"
-  },
-  "description": {
-    "message": "열린 탭 그룹을 이름, 색상, 창, 탭 수로 골라 한 번에 해제합니다. 탭은 그대로 유지합니다."
-  }
-}

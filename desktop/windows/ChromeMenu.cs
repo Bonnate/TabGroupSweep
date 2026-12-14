@@ -12,7 +12,7 @@ record Group(string Name, bool Closed)
 {
     public static Group? Parse(string text)
     {
-        foreach(var suffix in new[]{" 그룹, 닫힘"," 그룹, 열림"," group, closed"," group, open"})
+        foreach(var suffix in new[]{" 그룹, 닫힘"," 그룹, 열림"," group, closed"," group, open"," group - closed"," group - opened"})
             if(text.EndsWith(suffix,StringComparison.OrdinalIgnoreCase))
                 return new(text.Substring(0,text.Length-suffix.Length), suffix.EndsWith("닫힘")||suffix.EndsWith("closed"));
         return null;
@@ -124,7 +124,7 @@ class ChromeMenu
         Guard();
         var root=A.FromHandle(hwnd);
         var bar=Native(root,9).FirstOrDefault(a=>Kind(a,T.ToolBar) &&
-            Name(a) is "저장된 탭 그룹" or "Saved tab groups");
+            (Name(a)=="저장된 탭 그룹" || Name(a).Equals("Saved tab groups",StringComparison.OrdinalIgnoreCase)));
         if(bar==null)throw new Exception("Chrome 북마크바와 탭 그룹 표시를 켜 주세요. 한국어·영어 Chrome을 지원합니다.");
         var button=Items(bar,T.Button).SingleOrDefault(a=>Name(a) is "탭 그룹" or "Tab groups");
         if(button==null)throw new Exception("탭 그룹 메뉴를 찾지 못했습니다.");

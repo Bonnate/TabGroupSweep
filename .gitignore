@@ -5,3 +5,6 @@ desktop/**/obj/
 desktop/macos/build/
 desktop/shared/*.iconset/
 dist/
+work/
+media/
+__pycache__/

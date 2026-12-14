@@ -20,7 +20,7 @@ static class Program {
             Start();
         }
     }
-    static void SelfTest(){var g=new Group("AI",true);Group[] sample=[g,g,new Group("AI",false)];Group.Validate(sample,sample,g);if(Group.Parse("AI 그룹, 닫힘")!=g||Group.Parse("AI group, open")!.Closed)throw new Exception();if(!ChromeMenu.StandardPrompt(["탭 그룹을 삭제하시겠습니까?","기기에서 그룹이 완전히 삭제됩니다."])||ChromeMenu.StandardPrompt(["탭 그룹을 삭제하시겠습니까?","다른 작업"]))throw new Exception();bool stopped=false;try{Group.Validate(sample,[],g);}catch{stopped=true;}if(!stopped)throw new Exception();}
+    static void SelfTest(){var g=new Group("AI",true);Group[] sample=[g,g,new Group("AI",false)];Group.Validate(sample,sample,g);if(Group.Parse("AI 그룹, 닫힘")!=g||Group.Parse("AI group, open")!.Closed||Group.Parse("AI group - Closed")!=g||Group.Parse("AI group - Opened")!.Closed)throw new Exception();if(!ChromeMenu.StandardPrompt(["탭 그룹을 삭제하시겠습니까?","기기에서 그룹이 완전히 삭제됩니다."])||ChromeMenu.StandardPrompt(["탭 그룹을 삭제하시겠습니까?","다른 작업"]))throw new Exception();bool stopped=false;try{Group.Validate(sample,[],g);}catch{stopped=true;}if(!stopped)throw new Exception();}
     [MethodImpl(MethodImplOptions.NoInlining)] static void Start(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new Sweep());}
 }
 sealed class Request {public bool dark{get;set;} public string action{get;set;}="";public string[] names{get;set;}=[];}

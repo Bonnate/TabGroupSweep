@@ -3,11 +3,13 @@
 Two silent 1080p / 30 fps walkthroughs were recorded on Windows on 2026-12-14:
 
 - `01-before-manual-cleanup-en.mp4`: six real, individual Chrome deletions.
-- `02-after-batch-cleanup-en.mp4`: refresh, white/black themes, Done filter, select all, review, confirm, and verified results.
+- `02-after-batch-cleanup-en-v2.mp4`: refresh, white/black themes, Done filter, select all, review, confirm, and verified results.
 
 Both start with the same eight closed saved groups. Six names begin with ✅ and two keeper groups are named 📌 Personal and 📚 Reading list. The browser profile has no connected account. Only these sample groups are deleted. No personal browser profile is recorded.
 
 The recordings have burned-in English captions and matching SRT files. They are edited for pacing. The automatic processing section is explicitly marked **3x**; the clips are not a performance benchmark. Displayed menu actions and deletion results come from the real app and Chrome, not a mocked interface.
+
+The revised batch clip switches to the full desktop before the deletion confirmation and keeps that view throughout Chrome's native menu automation. The app moves behind Chrome during processing; a fixed crop of the app's old position would show a blank page and clip the menus. The entire last deletion through the verified result is retained. The superseded batch clip is moved to the local trash after checking the replacement.
 
 ## Local files
 

@@ -64,13 +64,16 @@ def build(which):
             (stamp["dark mode"]-0.25, 2.5, 1, "app", "...or a focused black theme."),
             (stamp["done filter"]-0.25, 3.2, 1, "app", "Filter by Done to match the checkmarks in your group names."),
             (stamp["select all six"]-0.25, 3.2, 1, "app", "Select all six matches. Personal and Reading list stay excluded."),
-            (stamp["delete request"]-0.25, 3.5, 1, "app", "Review the selected names before you delete."),
-            (stamp["batch confirm"]-0.3, 1.5, 1, "app", "Confirm once."),
-            (stamp["batch confirm"]+1.2, 21.5, 3, "wide", "Chrome removes the selected groups automatically. Playback: 3x."),
+            # Change to the full desktop BEFORE confirmation. Chrome takes
+            # the foreground during deletion, so an app-position crop would
+            # otherwise show a blank page and clipped native Chrome menus.
+            (stamp["delete request"]-0.25, 3.5, 1, "wide", "Review the selected names before you delete."),
+            (stamp["batch confirm"]-0.3, 1.5, 1, "wide", "Confirm once. The app will handle Chrome's menus."),
+            (stamp["batch confirm"]+1.2, 85-(stamp["batch confirm"]+1.2), 3, "wide", "Hands off: the app handles Chrome's menus. Playback: 3x."),
             (85, 3, 1, "app", "Verified: all six selected groups have been deleted."),
             (stamp["show keepers"]-0.25, 5, 1, "app", "Two groups kept. Your next workspace is ready."),
         ]
-        output = MEDIA / "02-after-batch-cleanup-en.mp4"
+        output = MEDIA / "02-after-batch-cleanup-en-v2.mp4"
 
     RENDER.mkdir(parents=True, exist_ok=True)
     parts = []

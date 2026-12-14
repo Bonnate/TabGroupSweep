@@ -23,6 +23,8 @@
 >
 > This extension ungroups **open** tab groups. It cannot list or bulk-delete **closed saved groups**, including names visible on the saved groups bar. Batch mode has the same limitation.
 
+[닫힌 저장 그룹을 삭제하는 다른 제품·GitHub 구현 열 가지의 코드 조사](docs/closed-group-research.md)를 정리했습니다. 최초에 언급한 유사 제품의 자체 저장소 삭제와 Chrome 원본 그룹 삭제를 구분해 기록했습니다.
+
 ## 빠른 시작
 
 1. 최신 릴리스에서 **TabGroupSweep** ZIP을 받아 고정된 폴더에 압축을 풉니다.

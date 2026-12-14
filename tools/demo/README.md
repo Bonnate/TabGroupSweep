@@ -1,5 +1,7 @@
 # English screen recordings
 
+These recordings show the retired 2.0 menu-automation app. They are historical footage and do not demonstrate the 2.1 offline batch engine or backup/restore workflow. Do not use them as a current product demo.
+
 Two silent 1080p / 30 fps walkthroughs were recorded on Windows on 2026-12-14:
 
 - `01-before-manual-cleanup-en.mp4`: six real, individual Chrome deletions.

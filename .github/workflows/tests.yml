@@ -12,6 +12,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - run: cmake -S desktop/engine -B work/engine-win -A x64 '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'
+      - run: cmake --build work/engine-win --config Release --parallel 4
+      - run: ctest --test-dir work/engine-win -C Release --output-on-failure
       - run: dotnet build desktop/windows -c Release --nologo
       - shell: pwsh
         run: |

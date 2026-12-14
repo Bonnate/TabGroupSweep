@@ -8,3 +8,4 @@ dist/
 work/
 media/
 __pycache__/
+store-test-artifacts/

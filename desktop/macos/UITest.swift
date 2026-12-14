@@ -1,3 +1,4 @@
+// Historical 2.0 screen fixture. Current native hosts use the offline engine.
 import AppKit
 import WebKit
 final class Preview:NSObject,NSApplicationDelegate,WKNavigationDelegate {

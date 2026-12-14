@@ -1,6 +1,12 @@
 # Third-party notices
 
-The macOS native Chrome menu traversal is adapted from [Tab Sweep](https://github.com/spragginsdesigns/tab-sweep/blob/f32ef739207944775423e5d0d652682d6801c875/macOS/Helper.swift), by Austin Spraggins, under the MIT license. The native-messaging protocol and helper installation code are not included.
+The 2.1 native apps use Google LevelDB 1.23 (BSD-3-Clause), Google Snappy 1.2.1 (BSD-3-Clause), and nlohmann JSON 3.11.3 (MIT). CMake pins each dependency to a specific Git commit. Full licenses are included in the built apps as Native-Licenses.txt / native-licenses.txt.
+
+The saved-group wire format and pending-deletion design was informed by [chrome-tab-group-cleaner](https://github.com/franzenzenhofer/chrome-tab-group-cleaner/tree/756969de087f7b235b74204e737a8b990bd30484), by Franz Enzenhofer (MIT). Its notice is retained in [engine/UPSTREAM-NOTICE.txt](engine/UPSTREAM-NOTICE.txt) and included in the generated native licenses. The native engine and selective backup/restore implementation are maintained here.
+
+Windows bundles the Microsoft WebView2 SDK/loader under its NuGet package license. The WebView2 runtime is installed separately. macOS uses system WebKit.
+
+The retired 2.0 macOS menu automation adapted Austin Spraggins' MIT-licensed Tab Sweep. That code remains in Git history; neither native host in 2.1 includes it. Its historical notice is retained below.
 
 MIT License
 

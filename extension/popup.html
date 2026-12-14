@@ -12,6 +12,12 @@
 </select>
 <button id="refresh" data-label="refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
 </header>
+<section id="live" hidden>
+<h2 data-t="repeat"></h2>
+<p data-t="instructions"></p>
+<label><input id="autoPick" type="checkbox"><span data-t="autoPick"></span></label>
+<output id="progress"></output>
+</section>
 <div class="search">
 <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
 <input id="include" type="search" data-label="search">
@@ -36,6 +42,7 @@
 <footer hidden><button id="cancel" data-t="cancel" hidden></button><button id="apply"></button></footer>
 <div class="utility">
 <button id="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><span></span></button>
+<a id="repeat" href="popup.html#repeat" target="_blank" rel="noopener"><span data-t="repeat"></span> ↗</a>
 <a href="https://chromewebstore.google.com/detail/tab-group-sweep/ifnakhfdojhnfgijljlojmmpnmnlhdna/reviews" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span data-t="rate"></span></a>
 </div>
 <script type="module" src="popup.js"></script>

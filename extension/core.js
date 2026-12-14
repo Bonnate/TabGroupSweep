@@ -48,3 +48,8 @@ export function filterGroups(groups, {preset="", include="", exclude="", color="
   });
 }
 
+
+export function keepSelection(next,selected){
+  const checked=new Map([...selected].map(g=>[g.id,JSON.stringify(g)]));
+  return next.filter(g=>checked.get(g.id)===JSON.stringify(g));
+}

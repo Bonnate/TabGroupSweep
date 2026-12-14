@@ -37,3 +37,11 @@ for(const [id,[rate,dark,light,scopeNote]] of Object.entries({
   zh_CN:["给我们评分","深色模式","浅色模式","仅搜索已打开的 {n} 个组。请先在书签栏点击关闭的组，再重新打开此窗口。"],
   zh_TW:["為我們評分","深色模式","淺色模式","只搜尋已開啟的 {n} 個群組。請先在書籤列點選已關閉的群組，再重新開啟此視窗。"]
 })) Object.assign(messages[id],{rate,dark,light,scopeNote});
+
+for(const [id,[repeat,instructions,autoPick,progress,waitingFor]] of Object.entries({
+  ko:["반복 정리","북마크 바에서 정리할 그룹을 열고 이 탭으로 돌아오세요. 열린 그룹만 자동으로 갱신합니다. 해제해도 탭은 남습니다.","새로 열린 그룹도 필터에 맞으면 자동 선택","이번에 해제한 그룹 {n}개 · 현재 결과 {m}개","조건에 맞는 열린 그룹을 기다리는 중입니다."],
+  en:["Batch mode","Open saved groups from the bookmarks bar, then return here. Only open groups appear. Ungrouping keeps tabs open.","Auto-select matching groups, including newly opened ones","Ungrouped {n} · Matching {m}","Waiting for matching open groups."],
+  ja:["連続整理","ブックマークバーでグループを開いてから、このタブに戻ってください。開いているグループのみ更新し、解除後もタブは残ります。","新しく開いたグループも条件に合えば自動選択","解除済み {n}件 · 該当 {m}件","条件に合うグループが開くのを待っています。"],
+  zh_CN:["连续整理","从书签栏打开已保存的组，然后返回此页。仅刷新已打开的组，取消分组后保留标签页。","自动选择匹配的组，包括新打开的组","已取消 {n} 个分组 · 匹配 {m} 个","正在等待符合条件的组。"],
+  zh_TW:["連續整理","請從書籤列開啟群組，再回到這個分頁。只更新已開啟的群組，解除後仍保留分頁。","自動選取符合條件的群組，包含新開啟的群組","已解除 {n} 個群組 · 符合 {m} 個","正在等待符合條件的群組。"]
+})) Object.assign(messages[id],{repeat,instructions,autoPick,progress,waitingFor});

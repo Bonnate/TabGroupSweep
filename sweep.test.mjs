@@ -65,3 +65,10 @@ test("popup translations and localized manifest",()=>{
     }
   }
 });
+
+import {keepSelection} from "./extension/core.js";
+test("repeat mode keeps only unchanged choices and never selects an unseen group by default",()=>{
+  const marked=new Set(fixture);
+  const next=[{...fixture[0],ids:[11]},structuredClone(fixture[1]),{...fixture[2],id:92}];
+  assert.deepEqual(keepSelection(next,marked),[next[1]]);
+});

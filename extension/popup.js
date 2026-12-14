@@ -1,10 +1,19 @@
-import {readGroups,filterGroups,sweep} from "./core.js";
+import {readGroups,filterGroups,sweep,keepSelection} from "./core.js";
 import {messages, locale} from "./strings.js";
 const $ = s => document.querySelector(s);
 const list=$("main"), status=$("strong"), apply=$("#apply"), lang=$("#lang");
 const colors={grey:"#89919b",blue:"#4285f4",red:"#d9473a",yellow:"#e3ad00",green:"#17a56a",pink:"#ee67ae",purple:"#a475df",cyan:"#009bad",orange:"#f58436"};
-const selected=new Set();
 let groups=[], windowId, preset="", armed=false, t;
+const selected=new Set();
+const repeat=location.hash==="#repeat";
+let completed=0, revision=0, timer;
+if(repeat){
+  document.body.classList.add("repeat");
+  $("#repeat").hidden=true;
+  $("#live").hidden=false;
+  preset="done";
+}
+
 const visible=()=>filterGroups(groups,{
   preset, include:$("#include").value, exclude:$("#exclude").value,
   color:$("#color").value, windowId:$("#scope").value?windowId:null
@@ -27,7 +36,7 @@ function translate(){
   t=messages[id];
   paint();
   document.documentElement.lang=id.replace("_","-");
-  document.title=t.title;
+  document.title=repeat?t.repeat+" · "+t.title:t.title;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
   document.querySelectorAll("[data-label]").forEach(el=>{
     el.title=t[el.dataset.label];
@@ -56,7 +65,8 @@ function render(){
   $("#filters").classList.toggle("active",!!advanced);
   $("#toggle").hidden=!result.length;
   const note=$("#scopeNote");
-  note.hidden=!result.length;
+  note.hidden=repeat||!result.length;
+  if(repeat) $("#progress").textContent=t.progress.replace("{n}",completed).replace("{m}",result.length);
   note.textContent=t.scopeNote.replace("{n}",groups.length);
   document.querySelectorAll("[data-id]").forEach(el=>{
     el.setAttribute("aria-pressed",String(el.dataset.id===preset));
@@ -69,6 +79,7 @@ function render(){
     box.type="checkbox";
     box.checked=selected.has(g);
     box.onchange=()=>{
+      $("#autoPick").checked=false;
       if(box.checked) selected.add(g);
       else selected.delete(g);
       update();
@@ -84,19 +95,66 @@ function render(){
   }
   if(!result.length){
     const p=document.createElement("p");
-    p.textContent=t.none;
+    p.textContent=repeat?t.waitingFor:t.none;
     list.append(p);
   }
   update();
 }
 
+function chooseMatches(){
+  if(repeat && $("#autoPick").checked) visible().forEach(g=>selected.add(g));
+}
+function schedule(){
+  const current=++revision;
+  clearTimeout(timer);
+  timer=setTimeout(async()=>{
+    if(document.body.inert){schedule();return;}
+    try{
+      const next=await readGroups(chrome);
+      if(document.body.inert || current!==revision)return;
+      if(JSON.stringify(groups)===JSON.stringify(next))return;
+      const kept=keepSelection(next,selected);
+      groups=next;
+      selected.clear();
+      kept.forEach(g=>selected.add(g));
+      chooseMatches();
+      render();
+    }catch{
+      if(current===revision && !document.body.inert){
+        selected.clear();
+        groups=[];
+        render();
+        status.textContent=t.error;
+      }
+    }
+  },250);
+}
+if(repeat){
+  for(const event of [chrome.tabGroups.onCreated,chrome.tabGroups.onUpdated,chrome.tabGroups.onRemoved,
+      chrome.tabs.onCreated,chrome.tabs.onRemoved,chrome.tabs.onAttached,chrome.tabs.onDetached]){
+    event?.addListener(schedule);
+  }
+  chrome.tabs.onUpdated?.addListener((id,change)=>{if("groupId" in change)schedule();});
+  window.addEventListener("focus",schedule);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)update();
+    else schedule();
+  });
+  $("#autoPick").onchange=()=>{
+    selected.clear();
+    chooseMatches();
+    render();
+  };
+}
 async function load(message=""){
+  ++revision;
   document.body.inert=true;
   selected.clear();
   groups=[];
   try {
     windowId=(await chrome.windows.getCurrent()).id;
     groups=await readGroups(chrome);
+    chooseMatches();
   } catch {
     message+=" "+t.error;
   } finally {
@@ -108,6 +166,7 @@ async function load(message=""){
 
 function change(next=preset){
   preset=next;
+  $("#autoPick").checked=false;
   selected.clear();
   render();
 }
@@ -129,6 +188,7 @@ $("#filters").onclick=()=>{
 };
 $("#refresh").onclick=()=>load();
 $("#toggle").onclick=()=>{
+  $("#autoPick").checked=false;
   const result=visible();
   if(selected.size===result.length) selected.clear();
   else result.forEach(g=>selected.add(g));
@@ -145,7 +205,10 @@ apply.onclick=async()=>{
     return;
   }
   document.body.inert=true;
+  ++revision;
   const done=await sweep(chrome,[...selected]);
+  completed+=done;
+  if(done!==selected.size)$("#autoPick").checked=false;
   await load(t.report.replace("{n}",done).replace("{m}",selected.size-done));
 };
 lang.value=localStorage.getItem("language") || "auto";

@@ -45,3 +45,11 @@ for(const [id,[repeat,instructions,autoPick,progress,waitingFor]] of Object.entr
   zh_CN:["连续整理","从书签栏打开已保存的组，然后返回此页。仅刷新已打开的组，取消分组后保留标签页。","自动选择匹配的组，包括新打开的组","已取消 {n} 个分组 · 匹配 {m} 个","正在等待符合条件的组。"],
   zh_TW:["連續整理","請從書籤列開啟群組，再回到這個分頁。只更新已開啟的群組，解除後仍保留分頁。","自動選取符合條件的群組，包含新開啟的群組","已解除 {n} 個群組 · 符合 {m} 個","正在等待符合條件的群組。"]
 })) Object.assign(messages[id],{repeat,instructions,autoPick,progress,waitingFor});
+
+for(const [id,[openGroups,noOpenTitle,closedUnsupported]] of Object.entries({
+  ko:["열린 그룹","현재 열린 탭 그룹이 없습니다","주소창 아래 저장 그룹 바에 이름이 보여도 닫힌 그룹일 수 있습니다. Chrome은 이 항목을 확장에 제공하지 않아 조회·일괄 삭제할 수 없습니다."],
+  en:["Open groups","No tab groups are open","A name on the saved groups bar can belong to a closed group. Chrome does not expose closed saved groups to extensions, so this extension cannot list or bulk-delete them."],
+  ja:["開いているグループ","開いているタブグループはありません","保存済みグループのバーに表示されていても、閉じている場合があります。Chromeは閉じた保存済みグループを拡張機能に公開していないため、一覧表示や一括削除はできません。"],
+  zh_CN:["已打开的组","目前没有已打开的标签页组","保存在地址栏下方的组可能处于关闭状态。Chrome 不向扩展提供这些组，因此本扩展无法列出或批量删除它们。"],
+  zh_TW:["已開啟的群組","目前沒有已開啟的分頁群組","網址列下方儲存的群組可能處於關閉狀態。Chrome 不向擴充功能提供這些群組，因此本擴充功能無法列出或批次刪除它們。"]
+})) Object.assign(messages[id],{openGroups,noOpenTitle,closedUnsupported});

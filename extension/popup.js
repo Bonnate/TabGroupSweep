@@ -3,7 +3,7 @@ import {messages, locale} from "./strings.js";
 const $ = s => document.querySelector(s);
 const list=$("main"), status=$("strong"), apply=$("#apply"), lang=$("#lang");
 const colors={grey:"#89919b",blue:"#4285f4",red:"#d9473a",yellow:"#e3ad00",green:"#17a56a",pink:"#ee67ae",purple:"#a475df",cyan:"#009bad",orange:"#f58436"};
-let groups=[], windowId, preset="", armed=false, t;
+let groups=[], windowId, preset="", armed=false, t, loadFailed=false;
 const selected=new Set();
 const repeat=location.hash==="#repeat";
 let completed=0, revision=0, timer;
@@ -70,7 +70,9 @@ function render(){
   note.textContent=t.scopeNote.replace("{n}",groups.length);
   document.querySelectorAll("[data-id]").forEach(el=>{
     el.setAttribute("aria-pressed",String(el.dataset.id===preset));
-    el.textContent=t[el.dataset.t]+(el.dataset.id===preset?" "+result.length:"");
+    el.textContent=el.dataset.id==="" && !groups.length
+      ? t.openGroups+(loadFailed?" —":" 0")
+      : t[el.dataset.t]+(el.dataset.id===preset?" "+result.length:"");
   });
   list.replaceChildren();
   for(const g of result){
@@ -95,7 +97,13 @@ function render(){
   }
   if(!result.length){
     const p=document.createElement("p");
-    p.textContent=repeat?t.waitingFor:t.none;
+    if(!groups.length){
+      const heading=document.createElement("h2");
+      heading.textContent=loadFailed?t.error:t.noOpenTitle;
+      heading.className="empty-title";
+      list.append(heading);
+    }
+    p.textContent=loadFailed?"":!groups.length?t.closedUnsupported:repeat?t.waitingFor:t.none;
     list.append(p);
   }
   update();
@@ -112,7 +120,8 @@ function schedule(){
     try{
       const next=await readGroups(chrome);
       if(document.body.inert || current!==revision)return;
-      if(JSON.stringify(groups)===JSON.stringify(next))return;
+      if(!loadFailed && JSON.stringify(groups)===JSON.stringify(next))return;
+      loadFailed=false;
       const kept=keepSelection(next,selected);
       groups=next;
       selected.clear();
@@ -123,6 +132,7 @@ function schedule(){
       if(current===revision && !document.body.inert){
         selected.clear();
         groups=[];
+        loadFailed=true;
         render();
         status.textContent=t.error;
       }
@@ -151,11 +161,13 @@ async function load(message=""){
   document.body.inert=true;
   selected.clear();
   groups=[];
+  loadFailed=false;
   try {
     windowId=(await chrome.windows.getCurrent()).id;
     groups=await readGroups(chrome);
     chooseMatches();
   } catch {
+    loadFailed=true;
     message+=" "+t.error;
   } finally {
     render();

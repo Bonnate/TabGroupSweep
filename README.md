@@ -18,6 +18,11 @@
 
 </div>
 
+> [!IMPORTANT]
+> 이 확장은 **현재 열린 탭 그룹을 해제**합니다. 주소창 아래 저장 그룹 바의 **닫힌 그룹을 열지 않고 일괄 삭제하는 기능은 지원하지 않습니다.** `반복 정리`도 열린 그룹에만 적용됩니다. Chrome의 공개 확장 API로는 닫힌 저장 그룹을 조회·삭제할 수 없습니다.
+>
+> This extension ungroups **open** tab groups. It cannot list or bulk-delete **closed saved groups**, including names visible on the saved groups bar. Batch mode has the same limitation.
+
 ## 빠른 시작
 
 1. 최신 릴리스에서 **TabGroupSweep** ZIP을 받아 고정된 폴더에 압축을 풉니다.
